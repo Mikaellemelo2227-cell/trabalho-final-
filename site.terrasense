@@ -1,1 +1,1765 @@
-site edi
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b13">
+<title>TerraSense | Solo em foco</title>
+
+<style>
+:root {
+  --bg: #101810;
+  --panel: #19251a;
+  --panel2: #202e20;
+  --green: #a5d66b;
+  --green-dark: #527d38;
+  --cream: #f2efdf;
+  --muted: #b0b9a9;
+  --line: rgba(242,239,223,.12);
+  --orange: #dca56b;
+  --red: #e68170;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::selection {
+  background: var(--green);
+  color: var(--bg);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.container {
+  width: min(1160px, 91%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,24,16,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--green); }
+
+.nav-links {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: .86rem;
+  transition: color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--green); }
+
+.menu-btn {
+  display: none;
+  color: var(--cream);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding-top: 80px;
+  padding-bottom: 95px;
+  min-height: 650px;
+}
+
+.kicker {
+  display: inline-block;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: .75rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(3rem, 6.2vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -4px;
+  max-width: 620px;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 24px;
+  max-width: 520px;
+  font-size: 1.02rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 19px;
+  border-radius: 7px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #152313;
+}
+
+.btn-outline {
+  border-color: var(--line);
+  color: var(--cream);
+  background: transparent;
+}
+
+.hero-note {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-top: 24px;
+}
+
+.hero-visual {
+  min-height: 450px;
+  position: relative;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0 0 22px 25px;
+  width: calc(100% - 25px);
+  height: calc(100% - 22px);
+  object-fit: cover;
+  border-radius: 48% 48% 8px 8px;
+  filter: brightness(.78) saturate(.86);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0 0 22px 25px;
+  border-radius: 48% 48% 8px 8px;
+  background: linear-gradient(0deg, rgba(12,22,12,.75), transparent 65%);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 48px;
+  bottom: 48px;
+  z-index: 2;
+}
+
+.photo-caption small {
+  display: block;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+  font-size: .7rem;
+}
+
+.photo-caption strong {
+  font-size: 1.45rem;
+}
+
+.photo-number {
+  position: absolute;
+  top: 18px;
+  right: -8px;
+  background: var(--green);
+  color: #172414;
+  padding: 17px 20px;
+  border-radius: 4px;
+  font-size: .8rem;
+  font-weight: 900;
+  z-index: 3;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 70px;
+}
+
+.alt {
+  background: #151f15;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  max-width: 710px;
+  margin-bottom: 38px;
+}
+
+.section-index {
+  color: var(--green);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.3vw, 3.5rem);
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+  margin: 12px 0 18px;
+}
+
+.section-heading p,
+.muted { color: var(--muted); }
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.intro-image {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: saturate(.82);
+}
+
+.intro-copy p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.fact-line {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+}
+
+.fact-line b {
+  color: var(--green);
+  min-width: 32px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
+  border-radius: 8px;
+  transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(165,214,107,.5);
+}
+
+.card-num {
+  color: var(--green);
+  font-size: .82rem;
+  font-weight: 900;
+  margin-bottom: 23px;
+}
+
+.card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: .91rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  padding: 25px 18px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border: 0; }
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 1.9rem;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.text-panel {
+  padding: 30px;
+  border-left: 3px solid var(--green-dark);
+  background: var(--panel);
+}
+
+.text-panel p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.text-panel ul {
+  list-style: none;
+  margin-top: 17px;
+}
+
+.text-panel li {
+  padding: 8px 0;
+  color: var(--muted);
+}
+
+.text-panel li::before {
+  content: "— ";
+  color: var(--green);
+}
+
+/* Painel */
+.dashboard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 27px;
+  border-radius: 9px;
+}
+
+.dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.dashboard-head p {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.demo-label {
+  border: 1px solid rgba(220,165,107,.35);
+  color: var(--orange);
+  background: rgba(220,165,107,.08);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  padding: 19px;
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.metric strong {
+  display: block;
+  font-size: 1.8rem;
+  margin: 6px 0;
+}
+
+.bar {
+  height: 5px;
+  background: #344133;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: var(--green);
+  transition: width .4s;
+}
+
+.dashboard-result {
+  padding: 20px;
+  margin-top: 15px;
+  background: rgba(165,214,107,.06);
+  border: 1px solid var(--line);
+}
+
+.dashboard-result p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 5px;
+}
+
+.dashboard .btn { margin-top: 18px; }
+
+.simulator {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 22px;
+}
+
+.controls, .result {
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.control {
+  margin: 23px 0;
+}
+
+.control-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.control-top output {
+  color: var(--green);
+  font-weight: 800;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.range-notes {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.result {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 350px;
+}
+
+.gauge {
+  width: 160px;
+  height: 160px;
+  margin: 20px auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--green) 0deg, #344133 0deg);
+  position: relative;
+}
+
+.gauge::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  background: var(--panel);
+  border-radius: 50%;
+}
+
+.gauge-inner { z-index: 1; }
+
+.gauge-inner strong {
+  display: block;
+  font-size: 2.7rem;
+}
+
+.gauge-inner span {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.result h3 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.result p {
+  color: var(--muted);
+  max-width: 410px;
+  font-size: .88rem;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-top: 17px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.step {
+  padding: 23px;
+  background: var(--panel);
+  border-top: 2px solid var(--green-dark);
+}
+
+.step span {
+  color: var(--green);
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.step h3 { margin: 12px 0 8px; }
+
+.step p {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+th, td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--green);
+  font-size: .83rem;
+}
+
+td {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.note-box {
+  margin-top: 25px;
+  padding: 24px;
+  background: rgba(220,165,107,.06);
+  border-left: 3px solid var(--orange);
+}
+
+.note-box p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.team-card {
+  min-height: 155px;
+}
+
+.team-card .initial {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: var(--bg);
+  background: var(--green);
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.faq {
+  max-width: 850px;
+}
+
+details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 21px;
+  margin-bottom: 11px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+details p {
+  color: var(--muted);
+  padding-top: 12px;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+  color: #152313;
+  padding: 55px;
+  border-radius: 8px;
+}
+
+.cta .section-index { color: #36552a; }
+
+.cta p {
+  max-width: 620px;
+  margin-top: 13px;
+}
+
+.cta .btn {
+  background: #152313;
+  color: var(--cream);
+  margin-top: 23px;
+}
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+/* ========================================= */
+/* GALERIA DE FOTOS E LIGHTBOX               */
+/* ========================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 14px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  background: var(--panel);
+  transition: border-color .3s, transform .3s;
+  display: block;
+}
+
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(2) { grid-column: span 2; }
+
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.85) saturate(.9);
+  transition: transform .5s ease, filter .5s ease;
+}
+
+.gallery-item:hover { border-color: rgba(165, 214, 107, .5); transform: translateY(-3px); }
+.gallery-item:hover img { transform: scale(1.07); filter: brightness(1) saturate(1.1); }
+
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(12,22,12,.9) 0%, transparent 55%);
+  opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+.gallery-item:hover::after { opacity: 1; }
+
+.gallery-caption {
+  position: absolute; left: 18px; bottom: 15px; z-index: 2;
+  opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; pointer-events: none;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+.gallery-caption small { display: block; color: var(--green); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: .65rem; margin-bottom: 3px; }
+.gallery-caption strong { color: var(--cream); font-size: 1rem; display: block; line-height: 1.2; }
+
+.gallery-zoom {
+  position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--green); color: #152313;
+  display: grid; place-items: center; font-size: 1.1rem; font-weight: 900;
+  z-index: 3; opacity: 0; transform: scale(.7); transition: opacity .3s, transform .3s; pointer-events: none;
+}
+.gallery-item:hover .gallery-zoom { opacity: 1; transform: scale(1); }
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(8, 14, 8, .96);
+  backdrop-filter: blur(6px); z-index: 9999;
+  display: flex; justify-content: center; align-items: center; padding: 30px;
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.lightbox:target { opacity: 1; visibility: visible; }
+.lightbox img {
+  max-width: 92%; max-height: 88vh; border-radius: 8px; border: 1px solid var(--line);
+  box-shadow: 0 0 40px rgba(165, 214, 107, .15); transform: scale(.95); transition: transform .3s;
+}
+.lightbox:target img { transform: scale(1); }
+.lightbox-close {
+  position: absolute; top: 25px; right: 30px; width: 46px; height: 46px;
+  border-radius: 50%; background: var(--panel2); border: 1px solid var(--line);
+  color: var(--cream); font-size: 1.5rem; cursor: pointer;
+  display: grid; place-items: center; transition: .25s; text-decoration: none;
+}
+.lightbox-close:hover { background: var(--green); color: #152313; transform: rotate(90deg); }
+.lightbox-backdrop { position: absolute; inset: 0; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(2) { grid-column: span 1; }
+}
+@media (max-width: 680px) {
+  .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+  .lightbox-close { top: 15px; right: 15px; }
+}
+@media (max-width: 900px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: .77rem; }
+  .hero { gap: 25px; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 680px) {
+  .navbar { min-height: 68px; }
+  .menu-btn { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    padding: 16px 5%;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 7px 0; font-size: .95rem; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 55px;
+    gap: 35px;
+  }
+  h1 { letter-spacing: -2.5px; }
+  .hero-visual { min-height: 350px; }
+  .intro-grid, .split, .simulator, .cards {
+    grid-template-columns: 1fr;
+  }
+  section { padding: 65px 0; }
+  .intro-image { height: 280px; }
+  .dashboard { padding: 16px; }
+  .metrics { gap: 8px; }
+  .metric { padding: 12px; }
+  .metric strong { font-size: 1.45rem; }
+  .steps { grid-template-columns: 1fr; }
+  .cta { padding: 30px 22px; }
+  .footer-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .metrics { grid-template-columns: 1fr; }
+  .photo-number { right: 0; }
+} 
+/* ========================================= */
+/* SEÇÃO DE VÍDEOS                           */
+/* ========================================= */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.video-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.video-card:hover {
+  border-color: rgba(165, 214, 107, 0.4);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  /* Proporção 16:9 para vídeos */
+  padding-top: 56.25%; 
+  background: #000;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-info {
+  padding: 20px;
+}
+
+.video-info small {
+  display: block;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+  font-size: 0.65rem;
+  margin-bottom: 6px;
+}
+
+.video-info h3 {
+  font-size: 1.15rem;
+  color: var(--cream);
+}
+
+/* Responsividade: 1 coluna no celular */
+@media (max-width: 900px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar container" aria-label="Navegação principal">
+    <a href="#inicio" class="logo">Terra<span>Sense.</span></a>
+    <button class="menu-btn" id="menuBtn"
+      aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#projeto">O projeto</a>
+      <a href="#importancia">Importância</a>
+      <a href="#painel">Painel</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#prototipo">Protótipo</a>
+      <a href="#equipe">Equipe</a> 
+      <a href="#galeria">Galeria</a>
+      <a href="#videos">Vídeos</a> 
+    
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="container hero" id="inicio">
+  <div>
+    <span class="kicker">Tecnologia aplicada ao campo</span>
+    <h1>Antes de plantar, é preciso <em>entender a terra.</em></h1>
+    <p>
+      O TerraSense é um projeto estudantil que explora como sensores
+      e programação podem ajudar a observar as condições do solo
+      antes do cultivo.
+    </p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#projeto">Conheça a ideia ↗️</a>
+      <a class="btn btn-outline" href="#simulador">Testar simulador</a>
+    </div>
+    <div class="hero-note">
+      Pesquisa escolar • Eletrônica • Agricultura
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img class="hero-photo"
+      src="https://arkashine-innovations.com/static/home/images/extra2.jpg"
+      alt="Mãos segurando terra com uma muda crescendo em uma plantação"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85'">
+    <div class="photo-overlay"></div>
+    <div class="photo-number">TERRAS • DADOS • CULTIVO</div>
+    <div class="photo-caption">
+      <small>O começo de tudo</small>
+      <strong>O solo conta uma história.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projeto">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="reveal">
+        <img class="intro-image"
+          src="https://agridots.com/courses/exam-cuet-agriculture/unit-3-crop-production/img/soil_science_thumbnail.webp"
+          alt="Muda de planta com terra nas mãos de um agricultor"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
+      <div class="intro-copy reveal">
+        <span class="section-index">01 / De onde surgiu a ideia</span>
+        <h2>Um problema real, uma ideia para investigar.</h2>
+        <p>
+          Nem sempre é possível saber se uma terra oferece boas
+          condições para determinada plantação apenas olhando para ela.
+          A umidade, a acidez e a disponibilidade de nutrientes também
+          fazem diferença.
+        </p>
+        <p>
+          Nossa proposta é montar um sistema que recolha informações
+          por meio de sensores e apresente essas leituras de um jeito
+          simples. Assim, a tecnologia vira uma ferramenta para estudar
+          o solo e compreender melhor o que acontece nele.
+        </p>
+        <div class="fact-line">
+          <b>01</b>
+          <span>Medir características da amostra.</span>
+        </div>
+        <div class="fact-line">
+          <b>02</b>
+          <span>Organizar os dados com programação.</span>
+        </div>
+        <div class="fact-line">
+          <b>03</b>
+          <span>Mostrar informações úteis para investigação.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong>01</strong><span>Projeto acadêmico</span></div>
+      <div class="stat"><strong>3+</strong><span>Parâmetros que podem ser estudados</span></div>
+      <div class="stat"><strong>IoT</strong><span>Possível expansão conectada</span></div>
+      <div class="stat"><strong>Agro</strong><span>Tecnologia no campo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="importancia">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">02 / Por que isso importa?</span>
+      <h2>Plantas diferentes. Solos diferentes.</h2>
+      <p>
+        Cada cultura tem suas próprias necessidades. Conhecer melhor
+        o terreno pode ajudar a decidir o que investigar antes de plantar.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-num">01 — ÁGUA</div>
+        <h3>Umidade do solo</h3>
+        <p>
+          A água disponível interfere na germinação e no crescimento.
+          Um solo muito seco ou encharcado pode causar problemas.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="card-num">02 — QUÍMICA</div>
+        <h3>Acidez e pH</h3>
+        <p>
+          O pH influencia a disponibilidade de nutrientes e precisa
+          ser avaliado de acordo com a cultura escolhida.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="card-num">03 — NUTRIÇÃO</div>
+        <h3>Nutrientes</h3>
+        <p>
+          Nitrogênio, fósforo e potássio têm funções importantes.
+          A quantidade disponível exige medição ou análise apropriada.
+        </p>
+      </article>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <article class="text-panel reveal">
+        <h3>O que queremos investigar</h3>
+        <p>
+          Como transformar leituras eletrônicas em informações
+          que sejam fáceis de consultar e comparar.
+        </p>
+        <ul>
+          <li>Coleta de dados do terreno.</li>
+          <li>Comparação entre amostras.</li>
+          <li>Apresentação dos resultados.</li>
+        </ul>
+      </article>
+      <article class="text-panel reveal">
+        <h3>O que precisamos considerar</h3>
+        <p>
+          Um único sensor não consegue confirmar, sozinho, se uma
+          terra é fértil. Os resultados precisam ser interpretados.
+        </p>
+        <ul>
+          <li>Tipo de solo e cultura plantada.</li>
+          <li>Calibração dos sensores.</li>
+          <li>Análises complementares quando necessárias.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="painel">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">03 / Central de leitura</span>
+      <h2>Como os dados poderiam aparecer.</h2>
+      <p>
+        Este painel é uma demonstração de interface. Os números abaixo
+        são gerados pelo site e não vêm de um protótipo físico.
+      </p>
+    </div>
+
+    <div class="dashboard reveal">
+      <div class="dashboard-head">
+        <div>
+          <h3>Amostra demonstrativa A-01</h3>
+          <p id="sampleTime">Valores de exemplo</p>
+        </div>
+        <span class="demo-label">SIMULAÇÃO</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <span>Umidade</span>
+          <strong><span id="dashMoist">42</span>%</strong>
+          <div class="bar"><div id="moistBar" style="width:42%"></div></div>
+        </div>
+        <div class="metric">
+          <span>pH estimado</span>
+          <strong id="dashPh">6.4</strong>
+          <div class="bar"><div id="phBar" style="width:46%"></div></div>
+        </div>
+        <div class="metric">
+          <span>Indicador N*</span>
+          <strong><span id="dashN">65</span>/100</strong>
+          <div class="bar"><div id="nBar" style="width:65%"></div></div>
+        </div>
+        <div class="metric">
+          <span>Indicador P*</span>
+          <strong><span id="dashP">58</span>/100</strong>
+          <div class="bar"><div id="pBar" style="width:58%"></div></div>
+        </div>
+      </div>
+
+      <div class="dashboard-result" aria-live="polite">
+        <strong id="dashStatus">Amostra de demonstração</strong>
+        <p id="dashDescription">
+          Os indicadores são fictícios e não representam um diagnóstico
+          da fertilidade do solo.
+        </p>
+      </div>
+
+      <button class="btn btn-primary" id="refreshDemo">
+        Gerar outra amostra ↻
+      </button>
+
+      <p class="small-note">
+        *N e P são indicadores fictícios para a interface, não medições
+        reais de nitrogênio e fósforo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="simulador">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">04 / Experimente</span>
+      <h2>Mude os valores e observe o resultado.</h2>
+      <p>
+        Ajuste os controles para ver como um sistema de exemplo
+        pode combinar parâmetros. O índice não é uma medida científica
+        de fertilidade.
+      </p>
+    </div>
+
+    <div class="simulator reveal">
+      <div class="controls">
+        <h3>Características da amostra</h3>
+
+        <div class="control">
+          <div class="control-top">
+            <label for="moisture">Umidade</label>
+            <output id="moistureValue" for="moisture">40%</output>
+          </div>
+          <input id="moisture" type="range" min="0" max="100" value="40">
+          <div class="range-notes"><span>0%</span><span>100%</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <label for="ph">pH estimado</label>
+            <output id="phValue" for="ph">6.5</output>
+          </div>
+          <input id="ph" type="range" min="0" max="14" step=".1" value="6.5">
+          <div class="range-notes"><span>Ácido</span><span>Alcalino</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <label for="nutrients">Índice fictício de nutrientes</label>
+            <output id="nutrientsValue" for="nutrients">65/100</output>
+          </div>
+          <input id="nutrients" type="range" min="0" max="100" value="65">
+          <div class="range-notes"><span>Baixo</span><span>Alto</span></div>
+        </div>
+
+        <button class="btn btn-primary" id="analyzeBtn" style="width:100%">
+          Atualizar análise
+        </button>
+
+        <button class="btn btn-outline" id="resetBtn"
+          style="width:100%;margin-top:10px">
+          Restaurar valores
+        </button>
+
+        <p class="small-note">
+          O modelo usa pesos e faixas escolhidos apenas para fins didáticos.
+          Não use o resultado para tomar decisões agrícolas reais.
+        </p>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="section-index">Resultado ilustrativo</span>
+        <div class="gauge" id="gauge">
+          <div class="gauge-inner">
+            <strong id="score">72</strong>
+            <span>índice fictício</span>
+          </div>
+        </div>
+        <h3 id="classTitle">Condições intermediárias</h3>
+        <p id="classDescription">
+          Altere os controles para observar como o índice muda.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="funcionamento">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">05 / Do terreno à tela</span>
+      <h2>Como o sistema funcionaria?</h2>
+      <p>O processo pode ser dividido em quatro etapas.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span>01</span>
+        <h3>Coleta</h3>
+        <p>O sensor é colocado na amostra conforme suas instruções de uso.</p>
+      </article>
+      <article class="step reveal">
+        <span>02</span>
+        <h3>Medição</h3>
+        <p>O componente registra a característica para a qual foi desenvolvido.</p>
+      </article>
+      <article class="step reveal">
+        <span>03</span>
+        <h3>Processamento</h3>
+        <p>O microcontrolador recebe os dados e executa o programa.</p>
+      </article>
+      <article class="step reveal">
+        <span>04</span>
+        <h3>Resultado</h3>
+        <p>As leituras são apresentadas para facilitar a consulta e comparação.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="componentes">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">06 / Parte eletrônica</span>
+      <h2>O que pode fazer parte do protótipo?</h2>
+      <p>
+        Os componentes finais dependem do que a equipe conseguir montar
+        e testar. Esta é uma lista de possibilidades.
+      </p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Função</th><th>Observação</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sensor de umidade</td><td>Estimar a umidade</td><td>Depende do tipo e da calibração</td></tr>
+          <tr><td>Sensor ou medidor de pH</td><td>Estimar a acidez</td><td>Precisa ser adequado ao solo</td></tr>
+          <tr><td>Microcontrolador</td><td>Executar o programa</td><td>Recebe e processa as leituras</td></tr>
+          <tr><td>Display ou computador</td><td>Mostrar os dados</td><td>Pode ser substituído por uma página</td></tr>
+          <tr><td>Fonte de alimentação</td><td>Fornecer energia</td><td>Compatível com os componentes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box reveal">
+      <h3>Importante para a apresentação</h3>
+      <p>
+        Um sensor de umidade não mede automaticamente pH ou nutrientes.
+        Para avaliar fertilidade de verdade, podem ser necessárias análises
+        de laboratório e interpretação específica para a cultura.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="prototipo">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">07 / Protótipo simulado</span>
+      <h2>Veja o circuito em funcionamento.</h2>
+      <p>
+        Abaixo está a simulação interativa do protótipo TerraSense no Wokwi.
+        Clique em <strong>Start Simulation</strong> para executar o código e interagir com os componentes virtuais.
+      </p>
+    </div>
+
+    <div class="wokwi-embed reveal">
+      <iframe
+        src="https://wokwi.com/projects/482330686349952001"
+        width="100%"
+        height="620"
+        allowfullscreen
+        loading="lazy"
+        title="Simulação do TerraSense no Wokwi">
+      </iframe>
+    </div>
+
+    <p class="small-note" style="margin-top:16px; text-align:center;">
+      Simulação interativa no navegador. Se o embed não aparecer corretamente,
+      <a href="https://wokwi.com/projects/480481998891449345" target="_blank" rel="noopener noreferrer" style="color:var(--green); text-decoration:underline;">
+        abra o projeto diretamente no Wokwi
+      </a>.
+    </p>
+  </div>
+</section>
+
+    <section class="alt" id="equipe">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">08 / Quem está por trás</span>
+      <h2>Conheça a equipe.</h2>
+      <p>
+        O TerraSense reúne estudantes para pesquisar e desenvolver
+        uma ideia que conecta programação, eletrônica e agricultura.
+      </p>
+    </div>
+
+     <div class="cards">
+      <article class="card team-card reveal">
+        <img src="duda.jpeg.jpg" alt="Maria Eduarda" class="initial">
+        <h3>Maria Eduarda Reinaldo</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="duda-siqueira.jpeg.jpg" alt="Maria Eduarda Siqueira" class="initial">
+        <h3>Maria Eduarda Siqueira</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="davi.jpeg.jpg" alt="Luis Davi" class="initial">
+        <h3>Luis Davi</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="mikaelle.jpeg.jpg" alt="Mikaelle" class="initial">
+        <h3>Mikaelle</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="amir.jpeg.jpg" alt="Amir" class="initial">
+        <h3>Amir</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="sofia.jpeg.jpg" alt="Ana Sofia" class="initial">
+        <h3>Ana Sofia</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="andrei.jpeg.jpg" alt="Andrei" class="initial">
+        <h3>Andrei</h3>
+      </article>
+
+      <article class="card team-card reveal">
+        <img src="nayme.jpeg.jpg" alt="Naymê" class="initial">
+        <h3>Naymê</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </div>
+</section>
+<section class="alt" id="galeria">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">09 / Bastidores</span>
+      <h2>Nosso dia a dia em imagens.</h2>
+      <p>Registros da equipe durante as pesquisas e desenvolvimento do projeto.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <a href="#foto1" class="gallery-item">
+        <img src="imagem1.jpeg.jpg" alt="Programação">
+        <div class="gallery-zoom">+</div>
+        <div class="gallery-caption"><small>Desenvolvimento</small><strong>Foco no código</strong></div>
+      </a>
+      <a href="#foto2" class="gallery-item">
+        <img src="imagem2.jpeg.jpg" alt="Automação">
+        <div class="gallery-zoom">+</div>
+        <div class="gallery-caption"><small>Pesquisa</small><strong>Simulações e testes</strong></div>
+      </a>
+      <a href="#foto3" class="gallery-item">
+        <img src="imagem3.jpeg.jpg" alt="Design">
+        <div class="gallery-zoom">+</div>
+        <div class="gallery-caption"><small>Identidade</small><strong>Nasce o TerraSense</strong></div>
+      </a>
+    </div>
+  </div>
+</section> 
+
+<!-- Lightboxes (Janelas que abrem) -->
+<div class="lightbox" id="foto1">
+  <a href="#galeria" class="lightbox-backdrop"></a>
+  <a href="#galeria" class="lightbox-close">&times;</a>
+  <img src="imagem1.jpeg.jpeg" alt="Foto 1">
+</div>
+<div class="lightbox" id="foto2">
+  <a href="#galeria" class="lightbox-backdrop"></a>
+  <a href="#galeria" class="lightbox-close">&times;</a>
+  <img src="imagem2.jpeg.jpeg" alt="Foto 2">
+</div>
+<div class="lightbox" id="foto3">
+  <a href="#galeria" class="lightbox-backdrop"></a>
+  <a href="#galeria" class="lightbox-close">&times;</a>
+  <img src="imagem3,jpeg.jpeg" alt="Foto 3">
+</div>
+
+<section class="alt" id="videos">
+    <div class="video-grid reveal">
+      
+      <!-- VÍDEO 1 -->
+      <article class="video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://drive.google.com/file/d/1nZuSUtMdhoMEmI_WjeNrs5PbK9By-AUb/preview?pli=1" 
+            title="Vídeo 1" 
+            allow="autoplay" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <small>Bastidores</small>
+          <h3>Apresentação do TerraSense</h3>
+        </div>
+      </article>
+
+      <!-- VÍDEO 2 -->
+      <article class="video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://drive.google.com/file/d/1tB75FvyP0JdAhdnlFzlD6qnd7S4mc4_9/preview" 
+            title="Vídeo 2" 
+            allow="autoplay" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <small>Pesquisa</small>
+          <h3>Montagem do Protótipo</h3>
+        </div>
+      </article>
+
+      <!-- VÍDEO 3 -->
+      <article class="video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://drive.google.com/file/d/1qoc2FzZQMvmXoz_0T_8H2tPyFb8b90k3/preview" 
+            title="Vídeo 3" 
+            allow="autoplay" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <small>Desenvolvimento</small>
+          <h3>Montagem do Aplicativo</h3>
+        </div>
+      </article>
+
+      <!-- VÍDEO 4 -->
+      <article class="video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://drive.google.com/file/d/13_OeFpwHZB0YICmT9iplVIQzVjfyPHRb/preview" 
+            title="Vídeo 4" 
+            allow="autoplay" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <small>Equipe</small>
+          <h3>Apresentações Gerais</h3>
+        </div>
+      </article>
+      </section>
+
+    </div>
+<section id="faq">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">10 / Para entender melhor</span>
+      <h2>Dúvidas frequentes.</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary>O TerraSense já mede a fertilidade de verdade?</summary>
+        <p>
+          O painel e o simulador desta página são demonstrações.
+          Para obter medições reais, precisamos conectar sensores físicos,
+          calibrá-los e validar a interpretação dos dados.
+        </p>
+      </details>
+      <details>
+        <summary>Um solo escuro é sempre fértil?</summary>
+        <p>
+          Não. A cor pode fornecer pistas, mas não confirma sozinha
+          a quantidade de nutrientes, o pH ou as demais condições.
+        </p>
+      </details>
+      <details>
+        <summary>O sistema pode ser ampliado?</summary>
+        <p>
+          Sim. Futuramente, pode receber outros sensores, guardar medições
+          e comparar amostras, desde que os novos recursos sejam implementados.
+        </p>
+      </details>
+      <details>
+        <summary>O site está conectado ao protótipo?</summary>
+        <p>
+          Não nesta versão. O JavaScript controla apenas as demonstrações
+          no navegador. Uma conexão real exigiria comunicação com o hardware.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta reveal">
+      <span class="section-index">TerraSense • Projeto acadêmico</span>
+      <h2>Conhecer o solo muda a forma de plantar.</h2>
+      <p>
+        Nossa ideia é usar a tecnologia para investigar o terreno,
+        compreender suas características e aprender a tomar decisões
+        com base em informações, não apenas na aparência.
+      </p>
+      <a href="#inicio" class="btn">Voltar ao início ↑</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <a href="#inicio" class="logo">Terra<span>Sense.</span></a>
+    <p>Projeto escolar de tecnologia e agricultura.</p>
+    <p>Desenvolvido pela equipe TerraSense.</p>
+  </div>
+</footer>
+
+<script>
+// MENU PARA CELULAR
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const abriu = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(abriu));
+  menuBtn.textContent = abriu ? "Fechar ×" : "Menu ☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "Menu ☰";
+  });
+});
+
+// ANIMAÇÃO DOS ELEMENTOS AO ENTRAR NA TELA
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
+// SIMULADOR
+const moisture = document.getElementById("moisture");
+const ph = document.getElementById("ph");
+const nutrients = document.getElementById("nutrients");
+
+function updateLabels() {
+  document.getElementById("moistureValue").textContent =
+    moisture.value + "%";
+  document.getElementById("phValue").textContent =
+    Number(ph.value).toFixed(1);
+  document.getElementById("nutrientsValue").textContent =
+    nutrients.value + "/100";
+}
+
+function analyzeSoil() {
+  const m = Number(moisture.value);
+  const pH = Number(ph.value);
+  const n = Number(nutrients.value);
+
+  // Fórmula didática fictícia, não validada agronomicamente.
+  const moistureScore = Math.max(0, 100 - Math.abs(m - 45) * 2);
+  const phScore = Math.max(0, 100 - Math.abs(pH - 6.5) * 16);
+
+  const score = Math.round(
+    moistureScore * 0.30 + phScore * 0.35 + n * 0.35
+  );
+
+  let color, title, description;
+
+  if (score >= 75) {
+    color = "#a5d66b";
+    title = "Índice elevado";
+    description =
+      "Os valores escolhidos geram um índice alto neste modelo fictício. " +
+      "Isso não comprova a fertilidade real da amostra.";
+  } else if (score >= 45) {
+    color = "#dca56b";
+    title = "Índice intermediário";
+    description =
+      "O modelo indica um resultado intermediário. Para interpretar " +
+      "um solo real, é necessário avaliar as necessidades da cultura.";
+  } else {
+    color = "#e68170";
+    title = "Índice baixo";
+    description =
+      "Os valores geram um índice baixo no exemplo. Uma análise real " +
+      "precisa identificar quais fatores explicam o resultado.";
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("classTitle").textContent = title;
+  document.getElementById("classTitle").style.color = color;
+  document.getElementById("classDescription").textContent = description;
+
+  document.getElementById("gauge").style.background =
+    `conic-gradient(${color} ${score * 3.6}deg, #344133 ${score * 3.6}deg)`;
+}
+
+[moisture, ph, nutrients].forEach(input => {
+  input.addEventListener("input", () => {
+    updateLabels();
+    analyzeSoil();
+  });
+});
+
+document.getElementById("analyzeBtn").addEventListener("click", () => {
+  updateLabels();
+  analyzeSoil();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  moisture.value = 40;
+  ph.value = 6.5;
+  nutrients.value = 65;
+  updateLabels();
+  analyzeSoil();
+});
+
+// PAINEL COM NÚMEROS ALEATÓRIOS FICTÍCIOS
+function randomValue(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+document.getElementById("refreshDemo").addEventListener("click", () => {
+  const m = randomValue(15, 85);
+  const pH = (randomValue(35, 80) / 10).toFixed(1);
+  const n = randomValue(20, 95);
+  const p = randomValue(20, 95);
+
+  document.getElementById("dashMoist").textContent = m;
+  document.getElementById("dashPh").textContent = pH;
+  document.getElementById("dashN").textContent = n;
+  document.getElementById("dashP").textContent = p;
+
+  document.getElementById("moistBar").style.width = m + "%";
+  document.getElementById("phBar").style.width = (pH / 14 * 100) + "%";
+  document.getElementById("nBar").style.width = n + "%";
+  document.getElementById("pBar").style.width = p + "%";
+
+  document.getElementById("sampleTime").textContent =
+    "Amostra fictícia atualizada às " +
+    new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit", minute: "2-digit"
+    });
+
+  document.getElementById("dashStatus").textContent =
+    "Novos valores de demonstração";
+  document.getElementById("dashDescription").textContent =
+    "Os números foram gerados aleatoriamente pelo navegador. " +
+    "Não são leituras de um sensor nem comprovam a fertilidade.";
+});
+
+// DESTAQUE SIMPLES DO LINK DA SEÇÃO VISÍVEL
+const sections = document.querySelectorAll("main section[id]");
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.querySelectorAll("a").forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+        });
+      }
+    });
+  }, { rootMargin: "-25% 0px -65% 0px" });
+
+  sections.forEach(section => sectionObserver.observe(section));
+}
+
+// INICIALIZAÇÃO
+updateLabels();
+analyzeSoil();
+</script>
+</body>
+</html>
